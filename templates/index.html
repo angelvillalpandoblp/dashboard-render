@@ -2,25 +2,41 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard Google Sheets</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Seguimiento de Inventarios</title>
+    
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     
     <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 </head>
 <body>
 
-    <h1>Visualización de Datos desde Google Sheets</h1>
+    <header>
+        <h1>Control de Inventarios</h1>
+        <h2>Gaveta 1. Gabinete de herramientas</h2>
+    </header>
 
-    <div id="chart"></div>
+    <main class="container">
+        <div id="chart" class="chart-box"></div>
 
-    <button onclick="mostrarMensaje()">Probar JavaScript</button>
-    <p id="mensaje"></p>
+        <div class="actions">
+            <button onclick="mostrarMensaje()">Verificar Estado</button>
+            <p id="mensaje"></p>
+        </div>
+    </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
     
     <script type="text/javascript">
+        // Recibe los datos procesados desde Python (app.py)
         var graphs = {{ graphJSON | safe }};
-        Plotly.newPlot('chart', graphs, {});
+        
+        // Configuración para que la gráfica sea responsiva
+        var config = {responsive: true, displayModeBar: false};
+        
+        // Renderizar gráfica
+        Plotly.newPlot('chart', graphs.data, graphs.layout, config);
     </script>
+
 </body>
 </html>
