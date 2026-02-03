@@ -2,17 +2,25 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Página de Prueba</title>
+    <title>Dashboard Google Sheets</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 </head>
 <body>
 
-    <h1>Página sencilla Flask + HTML + CSS + JS</h1>
+    <h1>Visualización de Datos desde Google Sheets</h1>
+
+    <div id="chart"></div>
 
     <button onclick="mostrarMensaje()">Probar JavaScript</button>
-
     <p id="mensaje"></p>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+    <script type="text/javascript">
+        var graphs = {{ graphJSON | safe }};
+        Plotly.newPlot('chart', graphs, {});
+    </script>
 </body>
 </html>
